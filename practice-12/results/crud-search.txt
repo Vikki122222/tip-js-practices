@@ -1,0 +1,61 @@
+=== DELETE ===
+HTTP/1.1 204 No Content
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET, HEAD, POST, PATCH, DELETE, OPTIONS
+Access-Control-Allow-Headers: Accept, Content-Type
+Access-Control-Expose-Headers: Location
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Date: Wed, 02 Dec 2026 12:34:53 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+=== GET DELETED ===
+HTTP/1.1 404 Not Found
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET, HEAD, POST, PATCH, DELETE, OPTIONS
+Access-Control-Allow-Headers: Accept, Content-Type
+Access-Control-Expose-Headers: Location
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Type: application/json; charset=utf-8
+Content-Length: 101
+Date: Wed, 02 Dec 2026 12:34:53 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":{"code":"TASK_NOT_FOUND","message":"Задача не найдена.","details":{"id":39}}}
+=== CREATE NEW TASK ===
+HTTP/1.1 201 Created
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET, HEAD, POST, PATCH, DELETE, OPTIONS
+Access-Control-Allow-Headers: Accept, Content-Type
+Access-Control-Expose-Headers: Location
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Location: /api/tasks/40
+Content-Type: application/json; charset=utf-8
+Content-Length: 94
+Date: Wed, 02 Dec 2026 12:34:53 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"data":{"id":40,"title":"PR12 %_\\ test","completed":false,"priority":"high","categoryId":2}}
+=== LITERAL SEARCH ===
+{"data":[{"id":40,"title":"PR12 %_\\ test","completed":false,"priority":"high","categoryId":2}],"meta":{"total":1,"filters":{"completed":null,"priority":null,"categoryId":null,"q":"%_\\"}}}
+=== INVALID POST ===
+HTTP/1.1 400 Bad Request
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET, HEAD, POST, PATCH, DELETE, OPTIONS
+Access-Control-Allow-Headers: Accept, Content-Type
+Access-Control-Expose-Headers: Location
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Type: application/json; charset=utf-8
+Content-Length: 162
+Date: Wed, 02 Dec 2026 12:34:54 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":{"code":"VALIDATION_ERROR","message":"Проверьте данные задачи.","details":{"categoryId":"Категория не найдена."}}}
+List unchanged: True

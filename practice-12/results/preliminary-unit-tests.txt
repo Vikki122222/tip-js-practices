@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: escapeLikePattern сохраняет буквальный смысл специальных символов
+ok 1 - escapeLikePattern сохраняет буквальный смысл специальных символов
+  ---
+  duration_ms: 0.922397
+  type: 'test'
+  ...
+# Subtest: список без фильтров не содержит WHERE и всегда упорядочен
+ok 2 - список без фильтров не содержит WHERE и всегда упорядочен
+  ---
+  duration_ms: 2.14493
+  type: 'test'
+  ...
+# Subtest: все фильтры используют последовательные параметры
+ok 3 - все фильтры используют последовательные параметры
+  ---
+  duration_ms: 0.476887
+  type: 'test'
+  ...
+# Subtest: один фильтр q начинается с $1
+ok 4 - один фильтр q начинается с $1
+  ---
+  duration_ms: 0.255789
+  type: 'test'
+  ...
+# Subtest: UPDATE отображает поля в фиксированном порядке и id передаёт последним
+ok 5 - UPDATE отображает поля в фиксированном порядке и id передаёт последним
+  ---
+  duration_ms: 0.496646
+  type: 'test'
+  ...
+# Subtest: UPDATE одного boolean-поля не теряет false
+ok 6 - UPDATE одного boolean-поля не теряет false
+  ---
+  duration_ms: 0.232945
+  type: 'test'
+  ...
+# Subtest: UPDATE отклоняет пустой или неизвестный набор изменений
+ok 7 - UPDATE отклоняет пустой или неизвестный набор изменений
+  ---
+  duration_ms: 0.727609
+  type: 'test'
+  ...
+# Subtest: ping и категории выполняют фиксированные запросы
+ok 8 - ping и категории выполняют фиксированные запросы
+  ---
+  duration_ms: 1.424682
+  type: 'test'
+  ...
+# Subtest: getTask не склеивает id с SQL
+ok 9 - getTask не склеивает id с SQL
+  ---
+  duration_ms: 0.732445
+  type: 'test'
+  ...
+# Subtest: getTask возвращает null для отсутствующей строки
+ok 10 - getTask возвращает null для отсутствующей строки
+  ---
+  duration_ms: 0.211804
+  type: 'test'
+  ...
+# Subtest: createTask использует default completed и RETURNING
+ok 11 - createTask использует default completed и RETURNING
+  ---
+  duration_ms: 0.33691
+  type: 'test'
+  ...
+# Subtest: updateTask и deleteTask учитывают гонку удаления
+ok 12 - updateTask и deleteTask учитывают гонку удаления
+  ---
+  duration_ms: 0.474433
+  type: 'test'
+  ...
+# Subtest: reset выполняет транзакцию одним client и освобождает его
+ok 13 - reset выполняет транзакцию одним client и освобождает его
+  ---
+  duration_ms: 0.84322
+  type: 'test'
+  ...
+# Subtest: reset откатывает ошибку и освобождает client
+ok 14 - reset откатывает ошибку и освобождает client
+  ---
+  duration_ms: 0.818063
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 88.504588

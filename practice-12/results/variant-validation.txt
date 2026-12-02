@@ -1,0 +1,16 @@
+HTTP/1.1 400 Bad Request
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET, HEAD, POST, PATCH, DELETE, OPTIONS
+Access-Control-Allow-Headers: Accept, Content-Type
+Access-Control-Expose-Headers: Location
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Type: application/json; charset=utf-8
+Content-Length: 162
+Date: Wed, 02 Dec 2026 12:44:07 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":{"code":"VALIDATION_ERROR","message":"Проверьте данные задачи.","details":{"categoryId":"Категория не найдена."}}}
+Task unchanged: True
+{"data":{"id":35,"title":"Проверка варианта 3 ПР12","completed":false,"priority":"low","categoryId":2}}
